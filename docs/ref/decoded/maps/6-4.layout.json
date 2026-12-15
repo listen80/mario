@@ -1,0 +1,38 @@
+{
+  "id": "6-4",
+  "theme": "castle",
+  "source": "SuperMarioBrosMap6-4BG.png",
+  "tile": 16,
+  "cols": 192,
+  "rows": 15,
+  "clean16": true,
+  "note": "启发式近似布局，供人工核对；对齐不干净的关卡仅作参考",
+  "ground": [
+    {
+      "x": 13,
+      "w": 2
+    },
+    {
+      "x": 26,
+      "w": 3
+    },
+    {
+      "x": 32,
+      "w": 3
+    },
+    {
+      "x": 128,
+      "w": 13
+    }
+  ],
+  "pipes": [],
+  "questions": [
+    {
+      "x": 30,
+      "row": 8
+    }
+  ],
+  "coins": [],
+  "bricks": [],
+  "enemies": []
+}

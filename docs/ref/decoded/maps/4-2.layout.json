@@ -1,0 +1,45 @@
+{
+  "id": "4-2",
+  "theme": "underground",
+  "source": "SuperMarioBrosMap4-2BG.png",
+  "tile": 16,
+  "cols": 224,
+  "rows": 15,
+  "clean16": true,
+  "note": "启发式近似布局，供人工核对；对齐不干净的关卡仅作参考",
+  "ground": [],
+  "pipes": [],
+  "questions": [
+    {
+      "x": 50,
+      "row": 9
+    },
+    {
+      "x": 51,
+      "row": 9
+    },
+    {
+      "x": 50,
+      "row": 5
+    },
+    {
+      "x": 51,
+      "row": 5
+    },
+    {
+      "x": 54,
+      "row": 5
+    },
+    {
+      "x": 55,
+      "row": 5
+    },
+    {
+      "x": 56,
+      "row": 5
+    }
+  ],
+  "coins": [],
+  "bricks": [],
+  "enemies": []
+}

@@ -1,0 +1,37 @@
+{
+  "id": "5-1",
+  "theme": "overworld",
+  "source": "SuperMarioBrosMap5-1BG.png",
+  "tile": 16,
+  "cols": 224,
+  "rows": 15,
+  "clean16": true,
+  "note": "启发式近似布局，供人工核对；对齐不干净的关卡仅作参考",
+  "ground": [
+    {
+      "x": 0,
+      "w": 49
+    },
+    {
+      "x": 51,
+      "w": 41
+    },
+    {
+      "x": 96,
+      "w": 18
+    },
+    {
+      "x": 116,
+      "w": 36
+    },
+    {
+      "x": 155,
+      "w": 69
+    }
+  ],
+  "pipes": [],
+  "questions": [],
+  "coins": [],
+  "bricks": [],
+  "enemies": []
+}

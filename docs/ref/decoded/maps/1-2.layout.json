@@ -1,0 +1,37 @@
+{
+  "id": "1-2",
+  "theme": "underground",
+  "source": "SuperMarioBrosMap1-2BG.png",
+  "tile": 16,
+  "cols": 192,
+  "rows": 15,
+  "clean16": true,
+  "note": "启发式近似布局，供人工核对；对齐不干净的关卡仅作参考",
+  "ground": [],
+  "pipes": [],
+  "questions": [
+    {
+      "x": 10,
+      "row": 5
+    },
+    {
+      "x": 11,
+      "row": 5
+    },
+    {
+      "x": 12,
+      "row": 5
+    },
+    {
+      "x": 13,
+      "row": 5
+    },
+    {
+      "x": 14,
+      "row": 5
+    }
+  ],
+  "coins": [],
+  "bricks": [],
+  "enemies": []
+}

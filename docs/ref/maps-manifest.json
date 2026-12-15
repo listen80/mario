@@ -1,0 +1,424 @@
+{
+  "source": "https://nesmaps.com/maps/SuperMarioBrothers/SuperMarioBrothersBG.html",
+  "tilePx": 16,
+  "screenTiles": 16,
+  "exportedAt": "2026-12-10T02:32:51.417Z",
+  "levels": [
+    {
+      "id": "1-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap1-1BG.png",
+      "imagePx": {
+        "w": 3584,
+        "h": 480
+      },
+      "tilesW": 224,
+      "screens": 14,
+      "clean16": true,
+      "bytes": 10157
+    },
+    {
+      "id": "1-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap1-2BG.png",
+      "imagePx": {
+        "w": 3072,
+        "h": 720
+      },
+      "tilesW": 192,
+      "screens": 12,
+      "clean16": true,
+      "bytes": 11057
+    },
+    {
+      "id": "1-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap1-3BG.png",
+      "imagePx": {
+        "w": 3291,
+        "h": 240
+      },
+      "tilesW": 206,
+      "screens": null,
+      "clean16": false,
+      "bytes": 8741
+    },
+    {
+      "id": "1-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap1-4BG.png",
+      "imagePx": {
+        "w": 3035,
+        "h": 240
+      },
+      "tilesW": 190,
+      "screens": null,
+      "clean16": false,
+      "bytes": 6589
+    },
+    {
+      "id": "2-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap2-1BG.png",
+      "imagePx": {
+        "w": 3584,
+        "h": 720
+      },
+      "tilesW": 224,
+      "screens": 14,
+      "clean16": true,
+      "bytes": 11331
+    },
+    {
+      "id": "2-2",
+      "theme": "underwater",
+      "file": "nesmaps/SuperMarioBrosMap2-2BG.png",
+      "imagePx": {
+        "w": 3072,
+        "h": 480
+      },
+      "tilesW": 192,
+      "screens": 12,
+      "clean16": true,
+      "bytes": 14329
+    },
+    {
+      "id": "2-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap2-3BG.png",
+      "imagePx": {
+        "w": 4315,
+        "h": 240
+      },
+      "tilesW": 270,
+      "screens": null,
+      "clean16": false,
+      "bytes": 10203
+    },
+    {
+      "id": "2-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap2-4BG.png",
+      "imagePx": {
+        "w": 3035,
+        "h": 240
+      },
+      "tilesW": 190,
+      "screens": null,
+      "clean16": false,
+      "bytes": 6754
+    },
+    {
+      "id": "3-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap3-1BG.png",
+      "imagePx": {
+        "w": 3584,
+        "h": 720
+      },
+      "tilesW": 224,
+      "screens": 14,
+      "clean16": true,
+      "bytes": 13542
+    },
+    {
+      "id": "3-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap3-2BG.png",
+      "imagePx": {
+        "w": 4059,
+        "h": 240
+      },
+      "tilesW": 254,
+      "screens": null,
+      "clean16": false,
+      "bytes": 7545
+    },
+    {
+      "id": "3-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap3-3BG.png",
+      "imagePx": {
+        "w": 3291,
+        "h": 240
+      },
+      "tilesW": 206,
+      "screens": null,
+      "clean16": false,
+      "bytes": 8388
+    },
+    {
+      "id": "3-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap3-4BG.png",
+      "imagePx": {
+        "w": 3035,
+        "h": 240
+      },
+      "tilesW": 190,
+      "screens": null,
+      "clean16": false,
+      "bytes": 6401
+    },
+    {
+      "id": "4-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap4-1BG.png",
+      "imagePx": {
+        "w": 3840,
+        "h": 480
+      },
+      "tilesW": 240,
+      "screens": 15,
+      "clean16": true,
+      "bytes": 10133
+    },
+    {
+      "id": "4-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap4-2BG.png",
+      "imagePx": {
+        "w": 3584,
+        "h": 720
+      },
+      "tilesW": 224,
+      "screens": 14,
+      "clean16": true,
+      "bytes": 14787
+    },
+    {
+      "id": "4-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap4-3BG.png",
+      "imagePx": {
+        "w": 3035,
+        "h": 240
+      },
+      "tilesW": 190,
+      "screens": null,
+      "clean16": false,
+      "bytes": 9566
+    },
+    {
+      "id": "4-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap4-4BG.png",
+      "imagePx": {
+        "w": 3547,
+        "h": 240
+      },
+      "tilesW": 222,
+      "screens": null,
+      "clean16": false,
+      "bytes": 6992
+    },
+    {
+      "id": "5-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap5-1BG.png",
+      "imagePx": {
+        "w": 3584,
+        "h": 480
+      },
+      "tilesW": 224,
+      "screens": 14,
+      "clean16": true,
+      "bytes": 11572
+    },
+    {
+      "id": "5-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap5-2BG.png",
+      "imagePx": {
+        "w": 3584,
+        "h": 720
+      },
+      "tilesW": 224,
+      "screens": 14,
+      "clean16": true,
+      "bytes": 17719
+    },
+    {
+      "id": "5-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap5-3BG.png",
+      "imagePx": {
+        "w": 3291,
+        "h": 240
+      },
+      "tilesW": 206,
+      "screens": null,
+      "clean16": false,
+      "bytes": 8739
+    },
+    {
+      "id": "5-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap5-4BG.png",
+      "imagePx": {
+        "w": 3035,
+        "h": 240
+      },
+      "tilesW": 190,
+      "screens": null,
+      "clean16": false,
+      "bytes": 6804
+    },
+    {
+      "id": "6-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap6-1BG.png",
+      "imagePx": {
+        "w": 3840,
+        "h": 240
+      },
+      "tilesW": 240,
+      "screens": 15,
+      "clean16": true,
+      "bytes": 8377
+    },
+    {
+      "id": "6-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap6-2BG.png",
+      "imagePx": {
+        "w": 3840,
+        "h": 720
+      },
+      "tilesW": 240,
+      "screens": 15,
+      "clean16": true,
+      "bytes": 18915
+    },
+    {
+      "id": "6-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap6-3BG.png",
+      "imagePx": {
+        "w": 3584,
+        "h": 240
+      },
+      "tilesW": 224,
+      "screens": 14,
+      "clean16": true,
+      "bytes": 8945
+    },
+    {
+      "id": "6-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap6-4BG.png",
+      "imagePx": {
+        "w": 3072,
+        "h": 240
+      },
+      "tilesW": 192,
+      "screens": 12,
+      "clean16": true,
+      "bytes": 6677
+    },
+    {
+      "id": "7-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap7-1BG.png",
+      "imagePx": {
+        "w": 3328,
+        "h": 480
+      },
+      "tilesW": 208,
+      "screens": 13,
+      "clean16": true,
+      "bytes": 12743
+    },
+    {
+      "id": "7-2",
+      "theme": "underwater",
+      "file": "nesmaps/SuperMarioBrosMap7-2BG.png",
+      "imagePx": {
+        "w": 3072,
+        "h": 480
+      },
+      "tilesW": 192,
+      "screens": 12,
+      "clean16": true,
+      "bytes": 14391
+    },
+    {
+      "id": "7-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap7-3BG.png",
+      "imagePx": {
+        "w": 4352,
+        "h": 240
+      },
+      "tilesW": 272,
+      "screens": 17,
+      "clean16": true,
+      "bytes": 10267
+    },
+    {
+      "id": "7-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap7-4BG.png",
+      "imagePx": {
+        "w": 4096,
+        "h": 240
+      },
+      "tilesW": 256,
+      "screens": 16,
+      "clean16": true,
+      "bytes": 7302
+    },
+    {
+      "id": "8-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap8-1BG.png",
+      "imagePx": {
+        "w": 6400,
+        "h": 480
+      },
+      "tilesW": 400,
+      "screens": 25,
+      "clean16": true,
+      "bytes": 13690
+    },
+    {
+      "id": "8-2",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap8-2BG.png",
+      "imagePx": {
+        "w": 3840,
+        "h": 480
+      },
+      "tilesW": 240,
+      "screens": 15,
+      "clean16": true,
+      "bytes": 11355
+    },
+    {
+      "id": "8-3",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap8-3BG.png",
+      "imagePx": {
+        "w": 4352,
+        "h": 240
+      },
+      "tilesW": 272,
+      "screens": 17,
+      "clean16": true,
+      "bytes": 9958
+    },
+    {
+      "id": "8-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap8-4BG.png",
+      "imagePx": {
+        "w": 5120,
+        "h": 480
+      },
+      "tilesW": 320,
+      "screens": 20,
+      "clean16": true,
+      "bytes": 16356
+    }
+  ]
+}

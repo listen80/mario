@@ -1,0 +1,42 @@
+{
+  "id": "7-3",
+  "theme": "athletic",
+  "source": "SuperMarioBrosMap7-3BG.png",
+  "tile": 16,
+  "cols": 272,
+  "rows": 15,
+  "clean16": true,
+  "note": "启发式近似布局，供人工核对；对齐不干净的关卡仅作参考",
+  "ground": [
+    {
+      "x": 0,
+      "w": 7
+    },
+    {
+      "x": 9,
+      "w": 6
+    },
+    {
+      "x": 113,
+      "w": 6
+    },
+    {
+      "x": 193,
+      "w": 11
+    },
+    {
+      "x": 207,
+      "w": 33
+    }
+  ],
+  "pipes": [],
+  "questions": [
+    {
+      "x": 102,
+      "row": 9
+    }
+  ],
+  "coins": [],
+  "bricks": [],
+  "enemies": []
+}

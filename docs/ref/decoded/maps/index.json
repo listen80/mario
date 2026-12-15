@@ -1,0 +1,1160 @@
+{
+  "source": "https://nesmaps.com/maps/SuperMarioBrothers/SuperMarioBrothersBG.html",
+  "tile": 16,
+  "bandHeight": 240,
+  "generated": "2026-12-10T10:18:09.034Z",
+  "levels": [
+    {
+      "id": "1-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap1-1BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 224,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2661,
+        "water": 0,
+        "cave": 93,
+        "cloud": 33,
+        "ground": 481,
+        "brick": 0,
+        "question": 13,
+        "pipe": 42,
+        "hill": 37,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 23,
+        "questions": 13,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "1-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap1-2BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 192,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 2062,
+        "cloud": 1,
+        "ground": 0,
+        "brick": 0,
+        "question": 5,
+        "pipe": 28,
+        "hill": 28,
+        "coin": 0,
+        "castle": 756,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 0,
+        "pipes": 0,
+        "questions": 5,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "1-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap1-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 205,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 1957,
+        "water": 0,
+        "cave": 433,
+        "cloud": 51,
+        "ground": 551,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 82,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 17,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "1-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap1-4BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 189,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 1710,
+        "cloud": 1022,
+        "ground": 89,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "2-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap2-1BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 224,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2628,
+        "water": 0,
+        "cave": 63,
+        "cloud": 31,
+        "ground": 523,
+        "brick": 0,
+        "question": 18,
+        "pipe": 29,
+        "hill": 68,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 5,
+        "pipes": 8,
+        "questions": 18,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "2-2",
+      "theme": "underwater",
+      "file": "nesmaps/SuperMarioBrosMap2-2BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 192,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 384,
+        "water": 2007,
+        "cave": 0,
+        "cloud": 1,
+        "ground": 0,
+        "brick": 0,
+        "question": 0,
+        "pipe": 488,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 171,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "2-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap2-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 269,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 3170,
+        "water": 0,
+        "cave": 540,
+        "cloud": 62,
+        "ground": 233,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 29,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 5,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "2-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap2-4BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 189,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 1922,
+        "cloud": 788,
+        "ground": 111,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "3-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap3-1BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 224,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 30,
+        "water": 0,
+        "cave": 2704,
+        "cloud": 86,
+        "ground": 515,
+        "brick": 0,
+        "question": 9,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 16
+      },
+      "layoutSummary": {
+        "ground": 7,
+        "pipes": 0,
+        "questions": 9,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "3-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap3-2BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 253,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 3182,
+        "cloud": 102,
+        "ground": 507,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 3
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "3-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap3-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 205,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 2392,
+        "cloud": 51,
+        "ground": 524,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 107,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 16,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "3-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap3-4BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 189,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 1967,
+        "cloud": 757,
+        "ground": 95,
+        "brick": 0,
+        "question": 3,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 6,
+        "pipes": 0,
+        "questions": 3,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "4-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap4-1BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 240,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2882,
+        "water": 0,
+        "cave": 69,
+        "cloud": 35,
+        "ground": 519,
+        "brick": 0,
+        "question": 20,
+        "pipe": 33,
+        "hill": 42,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 7,
+        "pipes": 20,
+        "questions": 20,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "4-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap4-2BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 224,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 2219,
+        "cloud": 0,
+        "ground": 0,
+        "brick": 0,
+        "question": 7,
+        "pipe": 49,
+        "hill": 49,
+        "coin": 0,
+        "castle": 1036,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 0,
+        "pipes": 0,
+        "questions": 7,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "4-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap4-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 189,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 2008,
+        "water": 0,
+        "cave": 397,
+        "cloud": 157,
+        "ground": 186,
+        "brick": 0,
+        "question": 87,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 2,
+        "pipes": 0,
+        "questions": 87,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "4-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap4-4BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 221,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 2249,
+        "cloud": 973,
+        "ground": 80,
+        "brick": 0,
+        "question": 0,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 5,
+        "pipes": 0,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "5-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap5-1BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 224,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2740,
+        "water": 0,
+        "cave": 59,
+        "cloud": 86,
+        "ground": 465,
+        "brick": 0,
+        "question": 0,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 10
+      },
+      "layoutSummary": {
+        "ground": 5,
+        "pipes": 0,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "5-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap5-2BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 224,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2682,
+        "water": 0,
+        "cave": 107,
+        "cloud": 78,
+        "ground": 481,
+        "brick": 0,
+        "question": 5,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 7
+      },
+      "layoutSummary": {
+        "ground": 10,
+        "pipes": 0,
+        "questions": 5,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "5-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap5-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 205,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 1957,
+        "water": 0,
+        "cave": 433,
+        "cloud": 51,
+        "ground": 551,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 82,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 17,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "5-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap5-4BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 189,
+      "rows": 15,
+      "clean16": false,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 1922,
+        "cloud": 788,
+        "ground": 111,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "6-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap6-1BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 240,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 3035,
+        "cloud": 52,
+        "ground": 466,
+        "brick": 0,
+        "question": 4,
+        "pipe": 15,
+        "hill": 28,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 12,
+        "pipes": 11,
+        "questions": 4,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "6-2",
+      "theme": "underground",
+      "file": "nesmaps/SuperMarioBrosMap6-2BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 240,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 2811,
+        "cloud": 35,
+        "ground": 541,
+        "brick": 0,
+        "question": 0,
+        "pipe": 105,
+        "hill": 108,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 5,
+        "pipes": 33,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "6-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap6-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 224,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 2811,
+        "cloud": 497,
+        "ground": 33,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 18
+      },
+      "layoutSummary": {
+        "ground": 0,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "6-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap6-4BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 192,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 1756,
+        "cloud": 1022,
+        "ground": 88,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "7-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap7-1BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 208,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2407,
+        "water": 0,
+        "cave": 112,
+        "cloud": 72,
+        "ground": 512,
+        "brick": 0,
+        "question": 4,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 3,
+        "pipes": 0,
+        "questions": 4,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "7-2",
+      "theme": "underwater",
+      "file": "nesmaps/SuperMarioBrosMap7-2BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 192,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 384,
+        "water": 2007,
+        "cave": 0,
+        "cloud": 1,
+        "ground": 0,
+        "brick": 0,
+        "question": 0,
+        "pipe": 488,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 171,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "7-3",
+      "theme": "athletic",
+      "file": "nesmaps/SuperMarioBrosMap7-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 272,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 3170,
+        "water": 0,
+        "cave": 586,
+        "cloud": 62,
+        "ground": 232,
+        "brick": 0,
+        "question": 1,
+        "pipe": 0,
+        "hill": 29,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 5,
+        "pipes": 0,
+        "questions": 1,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "7-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap7-4BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 256,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 0,
+        "water": 0,
+        "cave": 2597,
+        "cloud": 1136,
+        "ground": 94,
+        "brick": 0,
+        "question": 0,
+        "pipe": 0,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 13
+      },
+      "layoutSummary": {
+        "ground": 4,
+        "pipes": 0,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "8-1",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap8-1BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 400,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 4905,
+        "water": 0,
+        "cave": 82,
+        "cloud": 56,
+        "ground": 796,
+        "brick": 0,
+        "question": 0,
+        "pipe": 41,
+        "hill": 120,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 26,
+        "pipes": 12,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "8-2",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap8-2BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 240,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2893,
+        "water": 0,
+        "cave": 108,
+        "cloud": 35,
+        "ground": 501,
+        "brick": 0,
+        "question": 4,
+        "pipe": 10,
+        "hill": 49,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 19,
+        "pipes": 4,
+        "questions": 4,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "8-3",
+      "theme": "overworld",
+      "file": "nesmaps/SuperMarioBrosMap8-3BG.png",
+      "band": {
+        "index": 0,
+        "y0": 0,
+        "y1": 240
+      },
+      "cols": 272,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 2266,
+        "water": 0,
+        "cave": 478,
+        "cloud": 56,
+        "ground": 1239,
+        "brick": 0,
+        "question": 0,
+        "pipe": 11,
+        "hill": 30,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 6,
+        "pipes": 3,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    },
+    {
+      "id": "8-4",
+      "theme": "castle",
+      "file": "nesmaps/SuperMarioBrosMap8-4BG.png",
+      "band": {
+        "index": 1,
+        "y0": 240,
+        "y1": 480
+      },
+      "cols": 320,
+      "rows": 15,
+      "clean16": true,
+      "counts": {
+        "sky": 143,
+        "water": 566,
+        "cave": 3655,
+        "cloud": 25,
+        "ground": 46,
+        "brick": 0,
+        "question": 0,
+        "pipe": 365,
+        "hill": 0,
+        "coin": 0,
+        "castle": 0,
+        "enemy": 0,
+        "other": 0
+      },
+      "layoutSummary": {
+        "ground": 2,
+        "pipes": 70,
+        "questions": 0,
+        "coins": 0,
+        "bricks": 0,
+        "enemies": 0
+      }
+    }
+  ]
+}

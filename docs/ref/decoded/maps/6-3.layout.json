@@ -1,0 +1,21 @@
+{
+  "id": "6-3",
+  "theme": "athletic",
+  "source": "SuperMarioBrosMap6-3BG.png",
+  "tile": 16,
+  "cols": 224,
+  "rows": 15,
+  "clean16": true,
+  "note": "启发式近似布局，供人工核对；对齐不干净的关卡仅作参考",
+  "ground": [],
+  "pipes": [],
+  "questions": [
+    {
+      "x": 55,
+      "row": 11
+    }
+  ],
+  "coins": [],
+  "bricks": [],
+  "enemies": []
+}
