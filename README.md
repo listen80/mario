@@ -120,7 +120,7 @@ npm start
 
 ### 可选打包（Vite）
 
-默认启动走零构建静态服务器；如需打包产物，可用 Vite。构建时 melonjs 由 Vite 打包进产物（ESM bundle），运行时不再依赖 `node_modules`：
+默认启动走零构建静态服务器；如需打包产物，可用 Vite。melonjs **不打进业务 bundle**：构建时被标记为 external，产物保留裸模块说明符，浏览器通过 importmap 映射到 jsDelivr CDN 上的 melonjs ESM 单文件（锁定 `20.19.0`）：
 
 ```bash
 npm run dev:vite   # Vite 开发服务器（按需编译 ESM）
@@ -136,7 +136,8 @@ npm run preview    # 本地预览 docs/ 构建产物
 
 - 构建产物输出到 `docs/`，相对路径引用；
 - Pages 源分支选 `master`，目录选 `/docs`；
-- 线上地址：`https://listen80.github.io/mario/`。
+- 线上地址：`https://listen80.github.io/mario/`；
+- melonjs 通过 importmap 从 jsDelivr CDN 加载，页面可访问公网 CDN 即可运行；源码 `index.html` 里的 importmap 指向本地 `node_modules`，仅供零构建开发使用，构建时自动替换为 CDN 地址。
 
 > 本地验收辅助：`node tools/cdp-shot.mjs` 用无头浏览器打开页面并截图到 `tools/_shot.png`；
 > `node tools/cdp-input-test.mjs` 自检玩家移动 / 跳跃按键是否响应。二者依赖 `ws`（已在 devDependencies）。
@@ -276,4 +277,4 @@ A：确认通过静态服务器访问（`npm start`），不要直接打开 `fil
 A：当前是自动连通域提取结果，需要在 `SPRITE_ATLAS.md` 说明的基础上逐帧校准，并补充动画序列。
 
 **Q：如何更换本地 melonjs 版本？**
-A：修改 `package.json` 中 `melonjs` 版本号后重新 `npm install`；入口引用保持 `import * as me from "melonjs"` 不变。
+A：修改 `package.json` 中 `melonjs` 版本号后重新 `npm install`；入口引用保持 `import * as me from "melonjs"` 不变。同时记得同步 `vite.config.js` 里 `MELONJS_CDN` 的版本号，保证 CDN 外挂版本与本地依赖一致。
