@@ -87,7 +87,7 @@ mario/
     ├── crop-shot.mjs           # 裁剪已存截图并放大，供像素级目检
     ├── extract-palette.mjs     # pngjs 量化抽样主色板，输出 palette.json
     ├── decode-maps-batch.mjs   # 批量把 nesmaps 截图解码为 matrix/layout JSON + 汇总索引
-    ├── copy-assets.mjs         # 构建后拷贝运行时素材到 dist/assets/
+    ├── copy-assets.mjs         # 构建后拷贝运行时素材到 docs/assets/
     ├── extract-sprites.mjs      # 解析 PNG 并生成图集 JSON 的脚本
     ├── calibration.mjs          # 帧位校准：crop 放大 / bands 投影切框
     └── _contact.mjs             # 临时联系表：核对帧矩形是否完整
@@ -98,7 +98,7 @@ mario/
 ### 1. 安装依赖
 
 ```bash
-cd D:\remake\mario
+cd D:\github\mario
 npm install
 ```
 
@@ -120,16 +120,23 @@ npm start
 
 ### 可选打包（Vite）
 
-默认启动走零构建静态服务器；如需打包产物，可用 Vite：
+默认启动走零构建静态服务器；如需打包产物，可用 Vite。构建时 melonjs 由 Vite 打包进产物（ESM bundle），运行时不再依赖 `node_modules`：
 
 ```bash
 npm run dev:vite   # Vite 开发服务器（按需编译 ESM）
-npm run build      # 产物输出到 dist/（相对路径），并把 assets/ 拷贝到 dist/assets/
-npm run preview    # 本地预览 dist/ 构建产物
+npm run build      # 产物输出到 docs/（相对路径），并把 assets/ 拷贝到 docs/assets/
+npm run preview    # 本地预览 docs/ 构建产物
 ```
 
 > 雪碧图 / 图集 JSON 由 `me.loader` 在运行时按字符串路径加载，不会被 Vite 自动收集；
-> `tools/copy-assets.mjs` 在构建后显式复制 `assets/` 到 `dist/assets/`。
+> `tools/copy-assets.mjs` 在构建后显式复制 `assets/` 到 `docs/assets/`。
+> `docs/ref/` 下的原版地图参考素材已纳入版本管理，Vite 构建不会清空该目录。
+
+### 部署（GitHub Pages）
+
+- 构建产物输出到 `docs/`，相对路径引用；
+- Pages 源分支选 `master`，目录选 `/docs`；
+- 线上地址：`https://listen80.github.io/mario/`。
 
 > 本地验收辅助：`node tools/cdp-shot.mjs` 用无头浏览器打开页面并截图到 `tools/_shot.png`；
 > `node tools/cdp-input-test.mjs` 自检玩家移动 / 跳跃按键是否响应。二者依赖 `ws`（已在 devDependencies）。
