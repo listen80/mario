@@ -18,10 +18,17 @@ const MAX_FALL = 8;
 const PIT_Y = 264;
 
 class Fireball extends me.Renderable {
-  constructor(x, y, dir = 1) {
+  /**
+   * @param {number} x 世界坐标 x
+   * @param {number} y 世界坐标 y
+   * @param {number} dir 1 右 / -1 左
+   * @param {number} [levelW] 关卡世界宽度（px），超出右端移除；缺省不判右界
+   */
+  constructor(x, y, dir = 1, levelW = Infinity) {
     super(x, y, W, H);
     this.anchorPoint.set(0, 0);
     this.dir = dir;
+    this.levelW = levelW;
     this.dead = false;
 
     this.body = new me.Body(this, new me.Rect(0, 0, W, H));
@@ -72,8 +79,8 @@ class Fireball extends me.Renderable {
       }
     }
 
-    // 坠崖 / 出界移除
-    if (this.pos.y > PIT_Y || this.pos.x < 0) this.dead = true;
+    // 坠崖 / 出界移除（左端、右端、坠崖任一满足即清理）
+    if (this.pos.y > PIT_Y || this.pos.x < 0 || this.pos.x > this.levelW) this.dead = true;
 
     return super.update();
   }

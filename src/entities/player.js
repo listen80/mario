@@ -51,6 +51,11 @@ class Player extends me.Sprite {
       anchorPoint: { x: 0, y: 0 },
     });
 
+    // Renderable 尺寸显式锁定为碰撞盒大小：Sprite 未传帧尺寸时会按整张图集
+    // （1188×1711）撑大 bounds，影响视口剔除与后续按 this.width 的逻辑。
+    this.width = PLAYER_W;
+    this.height = PLAYER_H_SMALL;
+
     // 物理体
     this.body = new me.Body(this, new me.Rect(0, 0, PLAYER_W, PLAYER_H));
     this.body.collisionType = me.collision.types.PLAYER_OBJECT;
@@ -83,6 +88,8 @@ class Player extends me.Sprite {
 
     // 场景内金币实例（由 PlayScreen 注入）
     this.coins = [];
+    // 关卡世界宽度（px），由 PlayScreen 注入，供火球判定右界
+    this.levelW = Infinity;
 
     this.alwaysUpdate = true;
   }
@@ -233,6 +240,7 @@ class Player extends me.Sprite {
     if (shape && typeof shape.resize === "function") {
       shape.resize(PLAYER_W, PLAYER_H_BIG);
     }
+    this.height = PLAYER_H_BIG;
     this.pos.y -= PLAYER_H_BIG - PLAYER_H_SMALL;
     gameState.score += 1000;
   }
@@ -272,6 +280,7 @@ class Player extends me.Sprite {
     if (shape && typeof shape.resize === "function") {
       shape.resize(PLAYER_W, PLAYER_H_SMALL);
     }
+    this.height = PLAYER_H_SMALL;
     this.pos.y += PLAYER_H_BIG - PLAYER_H_SMALL;
     this.invincible = INVINCIBLE_FRAMES;
   }
@@ -370,7 +379,7 @@ class Player extends me.Sprite {
     if (this.fireCooldown > 0) this.fireCooldown -= 1;
     if (this.fire && me.input.isKeyPressed("fire") && this.fireCooldown <= 0) {
       const fx = this.facing === 1 ? this.pos.x + PLAYER_W : this.pos.x - 12;
-      const fb = new Fireball(fx, this.pos.y + 4, this.facing);
+      const fb = new Fireball(fx, this.pos.y + 4, this.facing, this.levelW);
       me.game.world.addChild(fb);
       sfx.fire();
       this.fireCooldown = 20;
@@ -410,8 +419,9 @@ class Player extends me.Sprite {
       }
     }
 
-    // 道具拾取（蘑菇等）：重叠即收集并变大
-    for (const item of gameState.items) {
+    // 道具拾取（蘑菇等）：重叠即收集并变大。
+    // 遍历拷贝一份注册表：collect()/removeItem 会 splice 原数组，直接遍历可能跳过同帧后续道具。
+    for (const item of [...gameState.items]) {
       if (item.collected) continue;
       if (this._overlaps(item)) {
         item.collect();

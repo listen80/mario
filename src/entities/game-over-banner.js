@@ -20,7 +20,7 @@ class GameOverBanner extends me.Text {
   }
 
   update() {
-    if (me.input.isKeyPressed("confirm") || me.input.isKeyPressed("enter")) {
+    if (me.input.isKeyPressed("confirm")) {
       history.replaceState(null, "", location.pathname);
       me.state.change(me.state.MENU);
     }

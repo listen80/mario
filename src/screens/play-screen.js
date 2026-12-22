@@ -107,6 +107,7 @@ class PlayScreen extends me.Stage {
       {}
     );
     this.player = player;
+    player.levelW = level.levelW * TILE;
     me.game.world.addChild(player);
 
     // 6.1 摆放金币并注入玩家用于重叠收集
@@ -226,12 +227,15 @@ class PlayScreen extends me.Stage {
     // 暂停时世界实体由引擎统一冻结；菜单输入由 PauseMenu 实体自行处理
     if (me.state.isPaused()) return super.update();
 
-    // 关卡倒计时：每 60 帧减 1 秒
+    // 关卡倒计时：每 60 帧减 1 秒；归零时仅在刚穿过 0 的那一帧扣一次命，
+    // 重生复位 time 后重新开始，避免 time 停在 0 时每秒重复扣命。
     this.tickFrames += 1;
     if (this.tickFrames >= 60) {
       this.tickFrames = 0;
-      if (gameState.time > 0) gameState.time -= 1;
-      if (gameState.time <= 0) this.player?.loseLife();
+      if (gameState.time > 0) {
+        gameState.time -= 1;
+        if (gameState.time <= 0) this.player?.loseLife();
+      }
     }
 
     if (!this.gameOverHandled && this.player && this.player.gameOver) {

@@ -20,7 +20,7 @@ class EndBanner extends me.Text {
   }
 
   update() {
-    if (me.input.isKeyPressed("enter") || me.input.isKeyPressed("confirm")) {
+    if (me.input.isKeyPressed("confirm")) {
       history.replaceState(null, "", location.pathname);
       me.state.change(me.state.MENU);
     }
