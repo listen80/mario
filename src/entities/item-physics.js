@@ -5,12 +5,24 @@
  * 重力落地托住、贴地行走、遇墙折返、坠崖移除；拾取仍由玩家 AABB 扫描完成。
  */
 import * as me from "melonjs";
+import { gameState } from "../data/game-state.js";
 
 /** 遍历场景中所有实心地形实体。 */
 function terrains() {
   return me.game.world.children.filter(
     (o) => o.body?.collisionType === me.collision.types.WORLD_SHAPE
   );
+}
+
+/**
+ * 从场景与道具注册表移除（坠崖 / 出界调用）。
+ * 与 collect() 的注销口径一致，避免已移除道具残留在 gameState.items。
+ * @param {me.Renderable} item 道具实体
+ */
+export function removeItem(item) {
+  const idx = gameState.items.indexOf(item);
+  if (idx >= 0) gameState.items.splice(idx, 1);
+  if (me.game.world.hasChild(item)) me.game.world.removeChild(item);
 }
 
 /**

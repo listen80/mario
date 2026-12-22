@@ -55,13 +55,14 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 
 | 参数 | 值 | 说明 |
 |------|----|------|
-| `MOVE_ACCEL` | 0.10 px/帧² | 步行地面加速度 |
+| `MOVE_ACCEL` | 0.14 px/帧² | 步行地面加速度 |
 | `MOVE_MAX` | 1.5 px/帧 | 步行最大速度 |
-| `RUN_ACCEL` / `RUN_MAX` | 0.12 / 2.5 px/帧 | 奔跑加速度 / 最高速度 |
-| `AIR_ACCEL` | 0.08 px/帧² | 空中水平加速度 |
+| `RUN_ACCEL` / `RUN_MAX` | 0.16 / 2.5 px/帧 | 奔跑加速度 / 最高速度 |
+| `AIR_ACCEL` | 0.12 px/帧² | 空中水平加速度 |
 | `JUMP_VELOCITY_WALK` / `_RUN` | -7.5 / -8.5 px/帧 | 步行 / 奔跑起跳初速 |
 | `GRAVITY_HELD` / `GRAVITY_FALL` | 0.38 / 0.40 px/帧² | 上升保持 / 松开下落双档重力 |
 | `MAX_FALL` | 4.2 px/帧 | 终端下落速度 |
+| `FRICTION` | 0.12 px/帧² | 地面松开方向后的减速 |
 
 > 玩家物理体 `ignoreGravity = true`，重力全部由 `update` 内手动分档积分，避免双重力叠加；着地判定带 10 帧宽限（兼土狼时间），消除接触检测丢帧导致的落地标志 / 垂直速度闪烁。
 
@@ -91,7 +92,7 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 | 道具 | coin | 105,116,20,27 / 136,116,20,27 / 171,116,20,27 | 联系表核对完整 |
 | 道具 | star | 334,170,28,32 / 368,170,28,32（两帧闪烁） | 联系表放大核对为橙色星形 |
 
-> 遗留：素材为大马里奥尺寸（36×64 级），当前玩家碰撞盒仍为 16×24、Goomba 为 16×16；贴图先按盒尺寸缩放绘制，美术框与碰撞盒对齐列入待办。
+> 遗留：玩家 / Goomba / 道具贴图已 `fitRect` 等比缩放、水平居中、底部对齐，不再强拉伸变形；但源图取的是大马力欧帧（36×64 级），小形态盒 16×24 内人物偏小，**小形态独立帧尚未从源图单独标定**，列为后续美术 pass 项。
 
 ## 3. 任务总览（已完成 / 待办）
 
@@ -316,3 +317,4 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 | 2026-12-14 | 调试覆盖层补全 | 新增 `src/entities/debug-overlay.js`：`?debug=1` 下绘制 16px 坐标网格（地面线黄色加粗）、玩家动作/帧号/世界坐标/速度/状态读数，以及每个敌人头顶的 `类名·状态` 标签；修正玩家碰撞盒在取到源图帧时被提前 return 跳过的问题；确认本渲染器 `setColor` 仅收 CSS 字符串、透明度走 `setGlobalAlpha`；CDP 截图验收网格/读数/敌人标签均正常；validate/verify/build 全过，EXCEPTIONS: none |
 | 2026-12-14 | 修复敌人走出平台坠崖 | 定位到内置 Body 速度与朝向不同步导致敌人掉头后仍朝悬崖走出；Goomba/Koopa 改为手动步进 + 自有地形托住：水平直接改 `pos.x`、垂直按手动重力积分并以脚下实心块托底，`body.vel` 每帧清零交由内置 body 不二次积分；补 `_groundUnder()`；slide/死态同步手动积分；shot-all 复测 12 关 `fallen=0`、`exc=0`，validate/verify/build 全过，EXCEPTIONS: none |
 | 2026-12-14 | 暂停 / BGM / 食人花落地 | 新增 `audio/bgm.js` 循环配乐与静音开关；新增 `entities/piranha.js` 管口周期伸缩食人花并接入 1-1、2-1；PlayScreen 接 Esc/P 暂停、M 静音，暂停提示为独立浮动 Text。修复两处渲染问题：① `me.Stage` 无 `super.draw` 可调，暂停覆盖层改由独立实体随 world 绘制；② `svg-frames.js` 单帧字符串被按字符串索引取字符导致 SVG 解码失败，归一为数组后食人花 / 云 / 树 / 草丛等兜底帧正常出图；validate/verify/build 全过，shot-all 12 关 `fallen=0`、`exc=0`，EXCEPTIONS: none |
+| 2026-12-22 | 可玩性打磨 | 提高地面/空中加速度与摩擦，起步跟手、空中调头更灵；玩家/Goomba/蘑菇源帧改 `fitRect` 等比绘制消除拉伸；蘑菇/花/星改为手动步进 + 重力落地托住 + 遇墙折返 + 坠崖移除（新增 `item-physics.js` 共享地面/墙体探测与注销 helper），坠崖/拾取统一从 `gameState.items` 注销避免脏引用；删除无引用废弃配置 `level1.js`；validate/shot-all 12 关 `exc=0`、`fallen=0`、玩家未死 |

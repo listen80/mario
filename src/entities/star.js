@@ -7,7 +7,7 @@
 import * as me from "melonjs";
 import { ITEM_FRAMES, frameRect, imageReady, fitRect } from "../data/frames.js";
 import { gameState } from "../data/game-state.js";
-import { groundUnder, wallAhead } from "./item-physics.js";
+import { groundUnder, wallAhead, removeItem } from "./item-physics.js";
 
 const W = 16;
 const H = 16;
@@ -55,7 +55,7 @@ class Star extends me.Renderable {
       if (wallAhead(this.pos, W, H, this.dir)) this.dir = -this.dir;
       this.pos.x += this.dir * SPEED;
       if (this.pos.y > PIT_Y) {
-        me.game.world.removeChild(this);
+        removeItem(this);
         return super.update();
       }
     }
@@ -72,9 +72,7 @@ class Star extends me.Renderable {
   collect() {
     if (this.collected) return;
     this.collected = true;
-    const idx = gameState.items.indexOf(this);
-    if (idx >= 0) gameState.items.splice(idx, 1);
-    me.game.world.removeChild(this);
+    removeItem(this);
   }
 
   /** 拾取后对玩家施加的效果：进入无敌状态。 */
