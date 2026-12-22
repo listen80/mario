@@ -121,7 +121,7 @@ npm start
 
 ### 可选打包（Vite）
 
-默认启动走零构建静态服务器；如需打包产物，可用 Vite。melonjs **打包进业务 bundle**（不标记 external），运行时不访问外部 CDN / node_modules，避免 GitHub Pages 在受限网络下因第三方 CDN 不可达而模块加载失败：
+默认启动走零构建静态服务器；如需打包产物，可用 Vite。melonjs 作为**外部依赖（external）**，不打进业务 bundle，库文件随仓库放在 `libs/melonjs/`，由 `index.html` 的 importmap 按相对路径在运行时加载；bundle 只打包游戏自身代码，运行时不访问外部 CDN / node_modules：
 
 ```bash
 npm run dev:vite   # Vite 开发服务器（按需编译 ESM）
@@ -138,7 +138,7 @@ npm run preview    # 本地预览 docs/ 构建产物
 - 构建产物输出到 `docs/`，相对路径引用；
 - Pages 源分支选 `master`，目录选 `/docs`；
 - 线上地址：`https://listen80.github.io/mario/`；
-- 产物 bundle 已内置 melonjs，线上无需访问外部 CDN；源码 `index.html` 里的 importmap 指向本地 `node_modules`，仅供零构建本地开发使用，构建时自动剥离。
+- 产物 bundle 只含游戏代码；melonjs 以外部依赖形式随 `libs/` 发布到 `docs/libs/`，由 importmap 相对路径加载，线上无需访问外部 CDN；`tools/copy-assets.mjs` 构建后会把 `libs/` 一并复制到 `docs/libs/`。
 
 > 本地验收辅助：`node tools/cdp-shot.mjs` 用无头浏览器打开页面并截图到 `tools/_shot.png`；
 > `node tools/cdp-input-test.mjs` 自检玩家移动 / 跳跃按键是否响应。二者依赖 `ws`（已在 devDependencies）。
@@ -283,4 +283,4 @@ A：确认通过静态服务器访问（`npm start`），不要直接打开 `fil
 A：当前是自动连通域提取结果，需要在 `SPRITE_ATLAS.md` 说明的基础上逐帧校准，并补充动画序列。
 
 **Q：如何更换本地 melonjs 版本？**
-A：修改 `package.json` 中 `melonjs` 版本号后重新 `npm install`；入口引用保持 `import * as me from "melonjs"` 不变，Vite 构建会把新版本打进 bundle。
+A：修改 `package.json` 中 `melonjs` 版本号后重新 `npm install`，再把 `node_modules/melonjs/build/index.js` 拷贝覆盖到 `libs/melonjs/index.js`（去掉末尾 `sourceMappingURL` 注释）；入口引用保持 `import * as me from "melonjs"` 不变，Vite 构建不会把它打进 bundle。

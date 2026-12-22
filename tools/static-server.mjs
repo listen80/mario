@@ -1,7 +1,7 @@
 /**
  * 零依赖静态服务器（本地测试用）。
  * 用法：node tools/static-server.mjs [端口]
- * 提供 ESM 所需的正确 MIME，并允许访问 node_modules（importmap 解析 melonjs）。
+ * 提供 ESM 所需的正确 MIME；importmap 从本地 `libs/` 解析 melonjs。
  */
 import http from "node:http";
 import fs from "node:fs";

@@ -7,7 +7,7 @@
  *   PORT=8080 node serve.js   # 环境变量指定端口
  *
  * 说明：ESM 必须走 HTTP，不能直接双击 index.html；本脚本提供正确 MIME，
- * 并放行 node_modules（importmap 解析 melonjs）。
+ * importmap 从本地 `libs/` 解析 melonjs。
  */
 import http from "node:http";
 import fs from "node:fs";
