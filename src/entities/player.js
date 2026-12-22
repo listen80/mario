@@ -9,7 +9,7 @@
  * 美术：idle/run/jump 帧取自 src/data/frames.js 源图矩形，取不到回退占位色块。
  */
 import * as me from "melonjs";
-import { PLAYER_FRAMES, frameRect, imageReady } from "../data/frames.js";
+import { PLAYER_FRAMES, frameRect, imageReady, fitRect } from "../data/frames.js";
 import { gameState, TIME_LIMIT } from "../data/game-state.js";
 import Fireball from "./fireball.js";
 import { sfx } from "../audio/sfx.js";
@@ -24,17 +24,17 @@ const PLAYER_H = PLAYER_H_SMALL;
 // 手感参数（60fps 基准，单位 px / 帧）
 // 参照 NES SMB1 实测：走速 1.5、跑速 2.5 px/帧；重力分上升（按键保持）与下落（松开）两档；
 // 终端下落速度约 4.0 px/帧。数值为贴合现有可玩度的近似值，完整对照见 docs/ORIGINAL-SMB-SPEC.md。
-const MOVE_ACCEL = 0.10;
+const MOVE_ACCEL = 0.14;
 const MOVE_MAX = 1.5;
-const RUN_ACCEL = 0.12;
+const RUN_ACCEL = 0.16;
 const RUN_MAX = 2.5; // 按住奔跑键（Shift）时的最高速度
-const AIR_ACCEL = 0.08;
+const AIR_ACCEL = 0.12;
 const JUMP_VELOCITY_WALK = -7.5; // 步行起跳初速（≈3.5 格）
 const JUMP_VELOCITY_RUN = -8.5; // 奔跑起跳初速（≈4.5 格）
 const GRAVITY_HELD = 0.38; // 上升且跳跃键保持时的重力（轻档，托住上升弧线）
 const GRAVITY_FALL = 0.40; // 松开跳跃键 / 下落时的重重力
 const MAX_FALL = 4.2; // 终端下落速度
-const FRICTION = 0.1; // 地面松开方向后的减速
+const FRICTION = 0.12; // 地面松开方向后的减速
 const PIT_Y = 264; // 坠崖判定线（画面高 240 + 地面高 24），越过即重生
 const STEP_HEIGHT = 16; // 单格台阶自动跨越的最大抬升高度（1 个瓦片）
 
@@ -503,8 +503,11 @@ class Player extends me.Sprite {
     const dx = this.pos.x;
     const dy = this.pos.y;
     if (rect && imageReady(img)) {
-      // 素材按碰撞盒尺寸缩放绘制（美术/盒对齐为遗留项）
-      renderer.drawImage(img, rect.x, rect.y, rect.w, rect.h, dx, dy, PLAYER_W, h);
+      // 等比缩放、水平居中、底部对齐，避免源帧被强拉变形
+      const { dw, dh } = fitRect(rect, PLAYER_W, h);
+      const cx = Math.round(dx + (PLAYER_W - dw) / 2);
+      const cy = dy + (h - dh);
+      renderer.drawImage(img, rect.x, rect.y, rect.w, rect.h, cx, cy, dw, dh);
     } else {
       // 占位：色块 + 朝向眼睛
       renderer.setColor(PLAYER_COLOR);

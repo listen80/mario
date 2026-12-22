@@ -9,7 +9,7 @@
  * 美术：行走 / 压扁帧取自 src/data/frames.js 源图矩形，取不到回退占位色块。
  */
 import * as me from "melonjs";
-import { GOOMBA_FRAMES, frameRect, imageReady } from "../data/frames.js";
+import { GOOMBA_FRAMES, frameRect, imageReady, fitRect } from "../data/frames.js";
 
 const W = 16;
 const H = 16;
@@ -165,7 +165,10 @@ class Goomba extends me.Renderable {
     const dy = this.pos.y;
     if (rect && imageReady(img)) {
       const h = action === "stomped" ? Math.floor(H / 2) : H;
-      renderer.drawImage(img, rect.x, rect.y, rect.w, rect.h, dx, dy + H - h, W, h);
+      const { dw, dh } = fitRect(rect, W, h);
+      const cx = Math.round(dx + (W - dw) / 2);
+      const cy = dy + (H - dh);
+      renderer.drawImage(img, rect.x, rect.y, rect.w, rect.h, cx, cy, dw, dh);
       return;
     }
 

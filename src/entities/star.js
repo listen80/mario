@@ -7,6 +7,7 @@
 import * as me from "melonjs";
 import { ITEM_FRAMES, frameRect, imageReady, fitRect } from "../data/frames.js";
 import { gameState } from "../data/game-state.js";
+import { groundUnder, wallAhead } from "./item-physics.js";
 
 const W = 16;
 const H = 16;
@@ -14,6 +15,7 @@ const SPEED = 0.6;
 const GRAVITY = 0.35;
 const MAX_FALL = 8;
 const RISE_FRAMES = 18;
+const PIT_Y = 264;
 
 class Star extends me.Renderable {
   constructor(x, y) {
@@ -27,6 +29,7 @@ class Star extends me.Renderable {
     this.collected = false;
     this.rise = RISE_FRAMES;
     this.dir = 1;
+    this.vy = 0;
     this.animTimer = 0;
     this.frameIndex = 0;
 
@@ -37,12 +40,26 @@ class Star extends me.Renderable {
   update() {
     if (this.rise > 0) {
       this.rise -= 1;
-      this.body.vel.y = -0.5;
+      this.pos.y -= 0.5;
+      this.vy = 0;
     } else {
-      this.body.vel.x = this.dir * SPEED;
-      this.body.vel.y += GRAVITY;
-      if (this.body.vel.y > MAX_FALL) this.body.vel.y = MAX_FALL;
+      this.vy += GRAVITY;
+      if (this.vy > MAX_FALL) this.vy = MAX_FALL;
+      const ground = groundUnder(this.pos, W, H);
+      if (ground && this.vy >= 0) {
+        this.pos.y = ground.pos.y - H;
+        this.vy = 0;
+      } else {
+        this.pos.y += this.vy;
+      }
+      if (wallAhead(this.pos, W, H, this.dir)) this.dir = -this.dir;
+      this.pos.x += this.dir * SPEED;
+      if (this.pos.y > PIT_Y) {
+        me.game.world.removeChild(this);
+        return super.update();
+      }
     }
+    this.body.vel.set(0, 0);
     // 星星两帧闪烁
     this.animTimer += 1;
     if (this.animTimer >= 12) {
