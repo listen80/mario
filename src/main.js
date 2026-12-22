@@ -37,7 +37,10 @@ async function initGame() {
     parent: "game-container",
     scale: "auto",
     scaleMethod: "fit",
-    renderer: me.video.AUTO,
+    // 强制 Canvas2D 渲染器：菜单 / 暂停菜单直接取原生 2D 上下文绘制文字。
+    // AUTO 会协商到 WebGL/WebGPU，其 getContext() 返回的是 gl/GPU 上下文，
+    // 没有 save/restore/fillText 等 2D API，会抛 “ctx.save is not a function”。
+    renderer: me.video.CANVAS,
     transparent: false,
     antiAlias: false,
   });

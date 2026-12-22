@@ -87,7 +87,7 @@ class PauseMenu extends me.Renderable {
 
   draw(renderer) {
     const ctx = renderer.getContext();
-    if (!ctx) return;
+    if (!ctx || typeof ctx.save !== "function") return;
 
     // 全屏半透明遮罩（floating 屏幕坐标系）
     renderer.setColor(COLOR_MASK);

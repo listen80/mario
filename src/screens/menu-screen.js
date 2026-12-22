@@ -80,7 +80,7 @@ class MenuScreen extends me.Stage {
     renderer.fillRect(8, barY, 240, ROW_H);
 
     const ctx = renderer.getContext();
-    if (ctx) {
+    if (ctx && typeof ctx.save === "function") {
       ctx.save();
       ctx.textBaseline = "middle";
       ctx.lineWidth = 2;
