@@ -48,8 +48,6 @@ class Player extends me.Sprite {
   constructor(x, y, settings = {}) {
     super(x, y, {
       image: "mario-sprites",
-      framewidth: PLAYER_W,
-      frameheight: PLAYER_H,
       anchorPoint: { x: 0, y: 0 },
     });
 
