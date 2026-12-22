@@ -16,7 +16,8 @@ import EndBanner from "../entities/end-banner.js";
 import GameOverBanner from "../entities/game-over-banner.js";
 import Decor from "../entities/decor.js";
 import DebugOverlay from "../entities/debug-overlay.js";
-import PauseHint from "../entities/pause-hint.js";
+import PauseMenu from "../entities/pause-menu.js";
+import TouchControls from "../entities/touch-controls.js";
 import { Castle, FlagPole } from "../entities/goal.js";
 import { getTheme } from "../data/themes.js";
 import { resetGameState, gameState } from "../data/game-state.js";
@@ -153,48 +154,76 @@ class PlayScreen extends me.Stage {
       );
     }
 
-    // 7.3 暂停 / 静音快捷键：Esc/P 暂停，M 静音
-    this.pauseHint = null;
+    // 7.3 暂停 / 静音快捷键：Esc/P 暂停与继续，M 静音；暂停后 R 重开本关、Q 返回主菜单
+    this.pauseMenu = null;
     this._onPauseKey = (e) => {
       if (e.code === "KeyM") {
         bgm.toggleMute();
         return;
       }
-      if (e.code === "Escape" || e.code === "KeyP") {
-        if (me.state.isPaused()) {
-          me.state.resume();
-          bgm.resume();
-          if (this.pauseHint) {
-            me.game.world.removeChild(this.pauseHint);
-            this.pauseHint = null;
-          }
-        } else {
+      if (!me.state.isPaused()) {
+        if (e.code === "Escape" || e.code === "KeyP") {
           me.state.pause();
           bgm.pause();
-          this.pauseHint = new PauseHint();
-          me.game.world.addChild(this.pauseHint);
+          this.pauseMenu = new PauseMenu();
+          me.game.world.addChild(this.pauseMenu);
         }
+        return;
       }
+      // 已暂停：响应菜单快捷键
+      if (e.code === "Escape" || e.code === "KeyP") this._resume();
+      else if (e.code === "KeyR") this._retryLevel();
+      else if (e.code === "KeyQ") this._backToMenu();
     };
     document.addEventListener("keydown", this._onPauseKey);
 
     // 启动循环配乐
     bgm.start();
 
+    // 触摸设备挂载虚拟按键（非触摸设备构造器为空操作）
+    this.touchControls = new TouchControls();
+
     // 8. 视口跟随玩家（只锁横向，纵向保持地面基准）
     me.game.viewport.follow(player, me.game.viewport.AXIS.HORIZONTAL, 0.15);
     me.game.viewport.setBounds(0, 0, level.levelW * TILE, VIEW_H);
   }
 
-  /** 场景销毁：停配乐并移除快捷键监听。 */
+  /** 场景销毁：停配乐、移除快捷键监听与触屏按键。 */
   onDestroyEvent() {
     bgm.stop();
     if (this._onPauseKey) document.removeEventListener("keydown", this._onPauseKey);
+    if (this.touchControls) this.touchControls.destroy();
+  }
+
+  /** 继续游戏：恢复状态与配乐，移除暂停菜单并恢复玩家按键。 */
+  _resume() {
+    if (me.state.isPaused()) me.state.resume();
+    Player.bindKeys();
+    bgm.resume();
+    if (this.pauseMenu) {
+      me.game.world.removeChild(this.pauseMenu);
+      this.pauseMenu = null;
+    }
+  }
+
+  /** 重开本关：保留生命 / 分数，重新进入当前关卡。 */
+  _retryLevel() {
+    if (me.state.isPaused()) me.state.resume();
+    this.pauseMenu = null;
+    me.state.change(me.state.PLAY);
+  }
+
+  /** 返回主菜单。 */
+  _backToMenu() {
+    if (me.state.isPaused()) me.state.resume();
+    this.pauseMenu = null;
+    bgm.stop();
+    me.state.change(me.state.MENU);
   }
 
   /** 每帧检测：倒计时；到达关卡右端推进下一关；命尽弹出游戏结束横幅。 */
   update() {
-    // 暂停时跳过全部逻辑（实体由引擎统一冻结）
+    // 暂停时世界实体由引擎统一冻结；菜单输入由 PauseMenu 实体自行处理
     if (me.state.isPaused()) return super.update();
 
     // 关卡倒计时：每 60 帧减 1 秒
@@ -229,8 +258,6 @@ class PlayScreen extends me.Stage {
       me.game.world.addChild(new EndBanner());
     }
   }
-
-  /** 暂停提示由独立浮动实体 PauseHint 绘制（Stage 不覆盖 draw，避免调用不存在的父类方法）。 */
 }
 
 export default PlayScreen;

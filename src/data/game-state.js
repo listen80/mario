@@ -24,17 +24,21 @@ export const gameState = {
   debug: false,
 };
 
-/** 重置本局计数（重生 / 重开场景时调用）；生命、关卡索引与通关标记保留。 */
+/**
+ * 过关 / 重生时重置：仅复位本关倒计时与场上待拾取道具。
+ * 分数、金币、生命跨关累计（对齐原版 SMB：得分与金币条全程保留），
+ * 只有「开新局」才由 startNewGame 清空。
+ */
 export function resetGameState() {
-  gameState.coins = 0;
-  gameState.score = 0;
   gameState.time = TIME_LIMIT;
   gameState.items = [];
 }
 
-/** 开新局：命回 3、回到第 1 关、清掉通关 / 结束标记。 */
+/** 开新局：命回 3、分数金币清零、回到第 1 关、清掉通关 / 结束标记。 */
 export function startNewGame() {
   gameState.lives = 3;
+  gameState.score = 0;
+  gameState.coins = 0;
   gameState.levelIndex = 0;
   gameState.finished = false;
   gameState.gameOver = false;
