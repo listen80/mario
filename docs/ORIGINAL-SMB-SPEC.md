@@ -126,18 +126,18 @@
 - 跳跃初速随步行/奔跑分档；松开跳跃键截断上升速度（小跳/大跳）。
 - 单格台阶自动跨越：前探传感器向前延伸 8px，踩住不超过一格的台阶顶面自动抬升；高于一格的墙（管道）保持被挡住。
 
-## 4.2 响应式与浏览器兼容
+## 4.2 响应式与运行环境
 
 | 项 | 现状 |
 |----|------|
 | 内部分辨率 | 固定 256×240（NES 视口 256×240），backing 分辨率不随窗口变 |
 | 自适应方式 | `scale:auto` + `scaleMethod:fit`，按宽高比缩放，容器 flex 居中留黑边 |
 | 像素感 | `antiAlias:false` + CSS `image-rendering: pixelated/crisp-edges` |
-| 渲染后端 | `me.video.AUTO`，优先 WebGL、不可用时回退 Canvas2D；实体绘制仅用共享 2D API（fillRect / drawImage / setColor），无 WebGL 专属调用 |
+| 渲染后端 | 强制 `me.video.CANVAS`（Canvas2D）；菜单 / 暂停菜单直接取原生 2D 上下文绘制文字；实体绘制仅用共享 2D API（fillRect / drawImage / setColor），无 WebGL 专属调用 |
 | 移动端 | `<meta viewport>` 就位；375×812 竖屏按宽适配、黑边在下 |
 | 复测 | `tools/shot-resize.mjs`：默认 256×240 / 宽屏 800×600 / 移动 375×812 三档，画布比例 1.07 不变、无异常抛出 |
 
-> 已在本机无头 Chrome 复测；Firefox / Safari 未在本机运行，依赖 melonjs AUTO 后端与标准 2D API 兼容，正式发布前建议补这两浏览器目检。
+> 已在本机无头 Chrome 复测；运行环境仅保障 Chrome（Chromium 内核），不做 Firefox / Safari 适配与验证。
 
 ## 4.3 美术框 / 碰撞盒对照（60fps 基准）
 

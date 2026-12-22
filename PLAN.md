@@ -197,7 +197,7 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 - [x] 本地浏览器冒烟启动：静态服务器 + 无头 CDP 跑通引导 → PLAY 场景，控制台无异常，实体就位并截图验收
 - [x] 代码规范：统一注释、命名、实体分层约定（entities / screens / data / audio）
 - [x] 调试开关：URL `?debug=1` 绘制玩家碰撞盒轮廓、16px 坐标网格（地面线加粗）、玩家动作/帧号/坐标/速度读数与敌人状态标签（`src/entities/debug-overlay.js`）
-- [x] 浏览器兼容性与分辨率适配：内部分辨率固定 256×240，`scale:auto` + `fit` 按比例自适应、容器居中留黑边、pixelated 缩放、meta viewport 就位；无 WebGL 专属调用，`AUTO` 渲染器可回退 Canvas2D；默认/宽屏/移动三档 CDP 复测无异常（`tools/shot-resize.mjs`）。Firefox / Safari 本机未运行，正式发布前补目检
+- [x] 浏览器兼容性与分辨率适配：内部分辨率固定 256×240，`scale:auto` + `fit` 按比例自适应、容器居中留黑边、pixelated 缩放、meta viewport 就位；强制 Canvas2D 渲染器，实体绘制仅用共享 2D API；Chrome 默认/宽屏/移动三档 CDP 复测无异常（`tools/shot-resize.mjs`）。运行环境仅保障 Chrome，不做 Firefox / Safari 适配验证
 - [x] 资源加载失败兜底：预加载失败在页面上给出可读提示，不再仅落控制台
 - [x] 版本记录与变更日志（见第 7 节）
 
@@ -278,7 +278,7 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 3. ~~物理手感对照调校~~（已完成：走/跑速度、跳跃双档、重力双档、终端下落对照 NES 原版，见 spec §4.1）。
 4. **装饰主题化**：小山三角已接源图帧；地下/水下/高空/城堡主题色板分类已在 `themes.js` 落地，部分自定义关已分配 `theme` 并配云/草丛装饰；云/树/草丛走 SVG 兜底帧。
 5. **其余原版关卡解码（阻塞）**：11 张 NESMaps 复合图纵向堆叠、未对齐 16px 网格，无干净可解码来源；需先做行列对齐校准再逐关提取。旗杆/城堡已实现，奖励房待补。
-6. **跨浏览器目检（剩余）**：Chrome 三档视口回归已过；Firefox / Safari 与 WebGL→Canvas2D 回退在本机未运行，正式发布前补目检。
+6. **运行环境口径**：仅保障 Chrome（Chromium 内核），Chrome 三档视口回归已过；不做 Firefox / Safari 适配与验证，相关目检不再列入待办。
 
 ## 7. 变更记录
 
@@ -319,3 +319,4 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 | 2026-12-14 | 暂停 / BGM / 食人花落地 | 新增 `audio/bgm.js` 循环配乐与静音开关；新增 `entities/piranha.js` 管口周期伸缩食人花并接入 1-1、2-1；PlayScreen 接 Esc/P 暂停、M 静音，暂停提示为独立浮动 Text。修复两处渲染问题：① `me.Stage` 无 `super.draw` 可调，暂停覆盖层改由独立实体随 world 绘制；② `svg-frames.js` 单帧字符串被按字符串索引取字符导致 SVG 解码失败，归一为数组后食人花 / 云 / 树 / 草丛等兜底帧正常出图；validate/verify/build 全过，shot-all 12 关 `fallen=0`、`exc=0`，EXCEPTIONS: none |
 | 2026-12-22 | 可玩性打磨 | 提高地面/空中加速度与摩擦，起步跟手、空中调头更灵；玩家/Goomba/蘑菇源帧改 `fitRect` 等比绘制消除拉伸；蘑菇/花/星改为手动步进 + 重力落地托住 + 遇墙折返 + 坠崖移除（新增 `item-physics.js` 共享地面/墙体探测与注销 helper），坠崖/拾取统一从 `gameState.items` 注销避免脏引用；删除无引用废弃配置 `level1.js`；validate/shot-all 12 关 `exc=0`、`fallen=0`、玩家未死 |
 | 2026-12-22 | 实体健壮性收尾 | ① 玩家 Renderable 宽高此前被整张图集（1188×1711）撑大，显式锁定 16×24 并在大/小形态切换时同步；② 道具拾取遍历改为拷贝 `[...gameState.items]`，避免 `collect()/removeItem` splice 原数组跳过同帧后续道具；③ 火球补关卡右界判定（构造传入 levelW），飞出右端不再残留；④ 清理通关/结束横幅未注册的 `isKeyPressed("enter")` 死判定；⑤ 倒计时归零仅在刚穿过 0 的那一帧扣一次命，避免 time 停 0 每秒重复扣命；⑥ 同步 `levels.js` 跳跃包络注释为现值；validate/verify/shot-all 全过，`exc=0`、`fallen=0`、EXCEPTIONS: none |
+| 2026-12-22 | 运行环境口径收口 | 明确仅保障 Chrome（Chromium 内核），不做 Firefox / Safari 适配与验证；README / PLAN / LEVELS / SPEC 中“Firefox/Safari 待补目检”“AUTO 优先 WebGL 回退 Canvas2D”等遗留表述改为强制 Canvas2D + 仅 Chrome 口径；源码零改动（强制 Canvas2D、触摸检测等保留） |

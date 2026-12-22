@@ -69,4 +69,4 @@
 - 玩家源帧为大马力欧帧，小/大形态盒体与源帧比例偏差为主要美术遗留，需新视觉 pass 调整。
 - 城堡内奖励房（bonus room）无干净来源，暂未实现。
 - 源图无干净独立帧的 Koopa 行走 / 火球 / 云 / 树 / 草丛由内联 SVG 兜底，后续可替换为标定帧。
-- Firefox / Safari 与 WebGL→Canvas2D 回退本机未运行，正式发布前需补目检。
+- 运行环境仅保障 Chrome（Chromium 内核），不做 Firefox / Safari 适配验证。

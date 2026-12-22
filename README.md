@@ -8,7 +8,7 @@
 |------|------|
 | 游戏引擎 | melonjs 20.x（20.19.0） |
 | 模块规范 | ES Module（`"type": "module"`） |
-| 运行环境 | 现代浏览器（WebGL / Canvas） |
+| 运行环境 | Chrome（Chromium 内核，桌面 / 移动端） |
 | 素材格式 | PNG 雪碧图 + JSON Atlas |
 | 脚本工具 | Node.js 22+（无第三方图像处理依赖） |
 
@@ -204,7 +204,7 @@ npm run build:sprites
 - [x] 背景装饰层：关卡 `decor` 配置云/山丘/树/草丛，非碰撞远景占位；校验器检查装饰类型与边界
 - [x] 工程化：URL `?debug=1` 打开碰撞盒轮廓、16px 坐标网格、玩家动作/帧/坐标/速度读数与敌人状态标签；资源预加载失败在页面上给出兜底提示；砖/地面按 16px 格平铺重复贴图；色板抽样工具 `extract-palette.mjs`
 - [x] 终点结构：关卡右端生成城堡（源图砖块帧）+ 旗杆（绿杆/顶球/红旗，非碰撞）；通关判定仍由关卡右端触发；奖励房暂无干净来源，未实现
-- [x] 响应式与兼容：渲染器 256×240 内部分辨率、`scale:auto` + `fit` 按比例自适应，容器居中留黑边，`image-rendering: pixelated` 保持像素感；代码无 WebGL 专属调用，`AUTO` 渲染器可回退 Canvas2D；默认/宽屏/移动三档视口 CDP 复测无异常（`tools/shot-resize.mjs`）
+- [x] 响应式与兼容：渲染器 256×240 内部分辨率、`scale:auto` + `fit` 按比例自适应，容器居中留黑边，`image-rendering: pixelated` 保持像素感；强制 Canvas2D 渲染器（菜单 / 暂停菜单直接取原生 2D 上下文绘制文字），实体绘制仅用共享 2D API（fillRect / drawImage / setColor）；Chrome 默认 / 宽屏 / 移动三档视口 CDP 复测无异常（`tools/shot-resize.mjs`）；仅保障 Chrome 兼容，不做 Firefox / Safari 适配验证
 - [x] 主题色板分类：`themes.js` 按地上/地下/水下/高空/城堡分组天空与云/山丘/草丛/树干配色（取自 palette.json）；关卡可选 `theme`，缺省地上主题，校验器放行主题白名单；水下主题实测天空/配色切换正常，默认关外观不变
 - [x] 美术/盒体审计：道具/敌人源帧经 `fitRect` 等比缩放到盒内、居中底对齐，不再拉伸变形；盒体保持玩法尺寸；玩家大马力欧帧比例偏差列为遗留（对照表见 spec §4.3）
 - [x] 暂停菜单：`Esc`/`P` 暂停（冻结世界、挂起 BGM），弹出全屏遮罩菜单「继续 / 重开本关 / 返回主菜单」；`↑`/`↓` 选择、`Enter` 确认，快捷键 `Esc/P` 继续、`R` 重开、`Q` 回菜单；菜单移除前恢复玩家原始按键绑定
@@ -247,7 +247,8 @@ npm run build:sprites
 1. 其余原版关卡解码受 11 张 NESMaps 复合图未对齐 16px 网格所阻，需先做行列校准再提取。
 2. 玩家源帧为大马力欧帧，小/大形态盒体与源帧比例偏差为主要美术遗留，需新视觉 pass 调整。
 3. 城堡内奖励房（bonus room）无干净来源，暂未实现。
-4. Firefox / Safari 与 WebGL→Canvas2D 回退本机未运行，正式发布前需补目检。
+
+> 运行环境仅保障 Chrome（Chromium 内核）；Firefox / Safari 不在适配与验证范围内。
 
 ### 碰撞与物理约定
 
