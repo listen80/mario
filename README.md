@@ -88,7 +88,7 @@ mario/
     ├── crop-shot.mjs           # 裁剪已存截图并放大，供像素级目检
     ├── extract-palette.mjs     # pngjs 量化抽样主色板，输出 palette.json
     ├── decode-maps-batch.mjs   # 批量把 nesmaps 截图解码为 matrix/layout JSON + 汇总索引
-    ├── copy-assets.mjs         # 构建后拷贝运行时素材到 docs/assets/
+    ├── copy-assets.mjs         # 构建后拷贝运行时素材与 libs 到 dist/
     ├── extract-sprites.mjs      # 解析 PNG 并生成图集 JSON 的脚本
     ├── calibration.mjs          # 帧位校准：crop 放大 / bands 投影切框
     └── _contact.mjs             # 临时联系表：核对帧矩形是否完整
@@ -125,20 +125,18 @@ npm start
 
 ```bash
 npm run dev:vite   # Vite 开发服务器（按需编译 ESM）
-npm run build      # 产物输出到 docs/（相对路径），并把 assets/ 拷贝到 docs/assets/
-npm run preview    # 本地预览 docs/ 构建产物
+npm run build      # 产物输出到 dist/（本地构建，不入库），并把 assets/ 拷贝到 dist/assets/
+npm run preview    # 本地预览 dist/ 构建产物
 ```
 
 > 雪碧图 / 图集 JSON 由 `me.loader` 在运行时按字符串路径加载，不会被 Vite 自动收集；
-> `tools/copy-assets.mjs` 在构建后显式复制 `assets/` 到 `docs/assets/`。
-> `docs/ref/` 下的原版地图参考素材已纳入版本管理，Vite 构建不会清空该目录。
+> `tools/copy-assets.mjs` 在构建后显式复制 `assets/`、`libs/` 到 `dist/`。
 
 ### 部署（GitHub Pages）
 
-- 构建产物输出到 `docs/`，相对路径引用；
-- Pages 源分支选 `master`，目录选 `/docs`；
+- 游戏为纯 ESM 零构建运行，仓库开启 GitHub Pages（`master` 分支根目录），直接由根目录 `index.html` 发布；
 - 线上地址：`https://listen80.github.io/mario/`；
-- 产物 bundle 只含游戏代码；melonjs 以外部依赖形式随 `libs/` 发布到 `docs/libs/`，由 importmap 相对路径加载，线上无需访问外部 CDN；`tools/copy-assets.mjs` 构建后会把 `libs/` 一并复制到 `docs/libs/`。
+- melonjs 以外部依赖形式随 `libs/` 放在仓库根目录，由 importmap 相对路径加载，线上无需访问外部 CDN；运行时素材位于根目录 `assets/sprites/`。
 
 > 本地验收辅助：`node tools/cdp-shot.mjs` 用无头浏览器打开页面并截图到 `tools/_shot.png`；
 > `node tools/cdp-input-test.mjs` 自检玩家移动 / 跳跃按键是否响应。二者依赖 `ws`（已在 devDependencies）。
