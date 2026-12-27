@@ -37,6 +37,9 @@ async function initGame() {
     parent: "game-container",
     scale: "auto",
     scaleMethod: "fit",
+    // 整数缩放取整：fit 下把缩放比向下取整到 backing 的整数倍，避免非整数 CSS
+    // 尺寸做最近邻放大时，砖块/角色边缘在亚像素边界逐帧闪烁。
+    scaleRounding: "integer",
     // 强制 Canvas2D 渲染器：菜单 / 暂停菜单直接取原生 2D 上下文绘制文字。
     // AUTO 会协商到 WebGL/WebGPU，其 getContext() 返回的是 gl/GPU 上下文，
     // 没有 save/restore/fillText 等 2D API，会抛 “ctx.save is not a function”。

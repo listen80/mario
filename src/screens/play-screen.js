@@ -184,8 +184,9 @@ class PlayScreen extends me.Stage {
     // 触摸设备挂载虚拟按键（非触摸设备构造器为空操作）
     this.touchControls = new TouchControls();
 
-    // 8. 视口跟随玩家（只锁横向，纵向保持地面基准）
-    me.game.viewport.follow(player, me.game.viewport.AXIS.HORIZONTAL, 0.15);
+    // 8. 视口跟随玩家（只锁横向，纵向保持地面基准）。
+    // damping=1 硬跟随：像素风避免平滑阻尼在收敛区间产生小数位置与视口微抖。
+    me.game.viewport.follow(player, me.game.viewport.AXIS.HORIZONTAL, 1);
     me.game.viewport.setBounds(0, 0, level.levelW * TILE, VIEW_H);
   }
 

@@ -219,6 +219,24 @@ class Player extends me.Sprite {
     return this.big ? PLAYER_H_BIG : PLAYER_H_SMALL;
   }
 
+  /**
+   * 脚下实心地形探针（不含单向平台）。用于在引擎接触检测单帧丢帧时
+   * 自行判断是否仍站在实心上，避免着地标志闪烁导致每帧下坠-托回振荡。
+   * @returns {object|null} 脚下实心地形实体
+   */
+  _groundUnder() {
+    const h = this.currentH();
+    const bottom = this.pos.y + h;
+    for (const o of me.game.world.children) {
+      if (o.body?.collisionType !== me.collision.types.WORLD_SHAPE) continue;
+      if (o.type === "oneway") continue;
+      const overlapX = this.pos.x < o.pos.x + o.width && this.pos.x + PLAYER_W > o.pos.x;
+      const overlapY = bottom >= o.pos.y - 1 && this.pos.y < o.pos.y + o.height;
+      if (overlapX && overlapY) return o;
+    }
+    return null;
+  }
+
   /** 世界坐标 AABB 重叠判定（与给定 Renderable 道具/金币）。 */
   _overlaps(other) {
     const ax = this.pos.x;
@@ -333,18 +351,23 @@ class Player extends me.Sprite {
       else if (this.body.vel.x < 0) this.body.vel.x = Math.min(0, this.body.vel.x + friction);
     }
 
-    // 着地态：adapter 每帧做接触检测，静止贴合时可能丢帧；接触消失后保留 6 帧宽限，
+    // 着地态：adapter 每帧做接触检测，静止贴合时可能丢帧；接触消失后保留宽限帧，
     // 避免着地标志/垂直速度逐帧闪烁，同时作为短土狼时间（走出边缘一小段内仍可起跳）。
+    // 引擎接触单帧丢帧时，用自有脚下探针兜底：脚下仍有实心块就保持着地，不进入下落分支。
     const adapter = me.game.world.adapter;
     const adapterGrounded = adapter?.isGrounded
       ? adapter.isGrounded(this)
       : this.body.onSurface && !this.body.falling && !this.body.jumping;
+    const groundUnder = this._groundUnder();
     if (adapterGrounded) {
       this.onGround = true;
       this._groundGrace = 10;
     } else if (this._groundGrace > 0) {
       this._groundGrace -= 1;
       this.onGround = true;
+    } else if (this.onGround && groundUnder && this.body.vel.y >= 0) {
+      this.onGround = true;
+      this._groundGrace = 6;
     } else {
       this.onGround = false;
     }
@@ -364,6 +387,9 @@ class Player extends me.Sprite {
     // 空中上升且按键保持用轻重力，松开 / 下落用重重力，并限制终端下落速度
     if (this.onGround) {
       this.body.vel.y = 0;
+      // 托底对齐：脚底贴到脚下实心块顶面，消除残留下坠导致的像素级微振荡
+      const g = this._groundUnder();
+      if (g) this.pos.y = g.pos.y - this.currentH();
     } else {
       const holdingJump = jumpKey;
       const gravity = holdingJump && this.body.vel.y < 0 ? GRAVITY_HELD : GRAVITY_FALL;
