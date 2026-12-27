@@ -14,7 +14,7 @@
 - 逐步接入雪碧图动画帧、道具交互、敌人状态、HUD 与音效；
 - 代码按实体 / 场景 / 关卡数据分层，便于后续扩展多关卡。
 
-> 说明：当前素材为经典马力欧风格，仅用于本地学习与技术复刻；正式发布前需确认授权或替换为自制/公有领域素材。
+> 说明：当前素材为经典马力风格，仅用于本地学习与技术复刻；正式发布前需确认授权或替换为自制/公有领域素材。
 
 ## 2. 现状概览
 
@@ -92,7 +92,7 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 | 道具 | coin | 105,116,20,27 / 136,116,20,27 / 171,116,20,27 | 联系表核对完整 |
 | 道具 | star | 334,170,28,32 / 368,170,28,32（两帧闪烁） | 联系表放大核对为橙色星形 |
 
-> 遗留：玩家 / Goomba / 道具贴图已 `fitRect` 等比缩放、水平居中、底部对齐，不再强拉伸变形；但源图取的是大马力欧帧（36×64 级），小形态盒 16×24 内人物偏小，**小形态独立帧尚未从源图单独标定**，列为后续美术 pass 项。
+> 遗留：玩家 / Goomba / 道具贴图已 `fitRect` 等比缩放、水平居中、底部对齐，不再强拉伸变形；但源图取的是大马力帧（36×64 级），小形态盒 16×24 内人物偏小，**小形态独立帧尚未从源图单独标定**，列为后续美术 pass 项。
 
 ## 3. 任务总览（已完成 / 待办）
 
@@ -273,7 +273,7 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 
 核心玩法、反馈层、关卡推进与打包链路均已落地。剩余按优先级（均为遗留打磨项，不阻塞可玩原型）：
 
-1. **美术帧与盒体**：源图无干净独立帧的 Koopa 行走 / 火球 / 云 / 树 / 草丛已由 `src/data/svg-frames.js` 内联 SVG 兜底（懒加载缓存，未解码回退占位）；道具/敌人帧已 `fitRect` 等比绘制居中底对齐（见 spec §4.3 对照表）；玩家源帧为大马力欧帧，小/大形态盒体与源帧比例偏差为主要遗留，需新视觉 pass 再调。
+1. **美术帧与盒体**：源图无干净独立帧的 Koopa 行走 / 火球 / 云 / 树 / 草丛已由 `src/data/svg-frames.js` 内联 SVG 兜底（懒加载缓存，未解码回退占位）；道具/敌人帧已 `fitRect` 等比绘制居中底对齐（见 spec §4.3 对照表）；玩家源帧为大马力帧，小/大形态盒体与源帧比例偏差为主要遗留，需新视觉 pass 再调。
 2. ~~台阶自动跨越~~（已完成：≤16px 台阶自动上步，贴墙规则就位）。
 3. ~~物理手感对照调校~~（已完成：走/跑速度、跳跃双档、重力双档、终端下落对照 NES 原版，见 spec §4.1）。
 4. **装饰主题化**：小山三角已接源图帧；地下/水下/高空/城堡主题色板分类已在 `themes.js` 落地，部分自定义关已分配 `theme` 并配云/草丛装饰；云/树/草丛走 SVG 兜底帧。
@@ -311,7 +311,7 @@ npm run build:sprites   # 重新解析 mario.png 生成图集 JSON
 | 2026-12-10 | 物理着地校准 | 玩家 / Goomba / Koopa 的 `onGround` 由 `onSurface || !falling` 启发式改为 `world.adapter.isGrounded(body)`，兜底 `onSurface && !falling && !jumping`；落地 / 起跳 / 边缘折返复测正常，敌人全部着地、`fallen:[]`；`vite build` 产物重建通过 |
 | 2026-12-10 | 龟壳状态机 / 台阶 / 物理 / 装饰 / 终点 / 兼容 | Koopa 重写 walk/shell/slide/dead 四态：踩扁缩静止壳、踢壳高速滑行撞墙反弹、滑行撞敌消灭，玩家侧接踢壳不扣血 / 滑伤；玩家前探 8px 实现 ≤16px 单格台阶自动跨越，高管保持被挡；物理对照 NES 原版调校（走 1.5 / 跑 2.5、跳跃双档、重力双档、终端下落 4.0）；装饰小山三角接源图帧、按比例底部对齐、主题色取自 palette；新增终点 `goal.js`（城堡源图砖帧 + 旗杆像素形，非碰撞）；响应式固定 256×240、fit 自适应、容器居中、pixelated，三档视口 CDP 复测无异常；validate/verify/build 全过 |
 | 2026-12-10 | 主题色板分类 | 新增 `src/data/themes.js`：aboveground/underground/underwater/sky/castle 五主题，各给天空 RGB 与云/山丘/草丛/树干配色（取自 palette.json）；`getTheme` 未识别回退地上；PlayScreen 按 `level.theme` 设天空并把色板传给 Decor；校验器加 theme 白名单；水下主题实测天空/配色切换正常，默认关外观不变；validate/verify/build 全过 |
-| 2026-12-10 | 美术框/碰撞盒审计 | 逐实体核对盒体与源帧比例（spec §4.3 对照表）；`frames.js` 加 `fitRect` 等比适配；金币/火焰花/无敌星/Koopa 龟壳帧改为等比居中底对齐，消除拉伸；碰撞盒保持玩法尺寸不动以保护物理手感；玩家大马力欧帧比例偏差列为主要遗留；validate/verify/build 全过 |
+| 2026-12-10 | 美术框/碰撞盒审计 | 逐实体核对盒体与源帧比例（spec §4.3 对照表）；`frames.js` 加 `fitRect` 等比适配；金币/火焰花/无敌星/Koopa 龟壳帧改为等比居中底对齐，消除拉伸；碰撞盒保持玩法尺寸不动以保护物理手感；玩家大马力帧比例偏差列为主要遗留；validate/verify/build 全过 |
 | 2026-12-10 | SVG 兜底帧 / 全关复测 | 新增 `svg-frames.js`：源图无干净独立帧的 Koopa 行走（两帧交替）、火球、云、树、草丛改内联 SVG data URL 懒加载缓存，实体按 atlas→SVG→占位三级取用；Koopa walk/shell/slide 接线复测；`block` 占位改棕色硬砖块带高光/阴影；部分自定义关分配 underground/sky/underwater/castle 主题并配云/草丛；`shot-all.mjs` 逐关跑通 12 关截图归档，`fallen=[]`、无异常；validate/verify/build 全过 |
 | 2026-12-10 | 32 关截图批量解码 JSON | `decode-maps-batch.mjs` 按 240px 横带选地形最多者，16px 格逐像素就近调色板多数投票（不足 30% 归 other），写出 32 `<id>.matrix.json` + 32 `<id>.layout.json`（启发式近似，文件内标注）+ `index.json` 汇总；新增 `preview-matrix.mjs` 配色预览；`docs/ref/decoded/maps/README.md` 说明字段/符号/局限；`package.json` 加 `decode:maps`；65 个 JSON 全部解析通过；validate/verify/build 全过。已知局限：未对齐网格关坐标估算，水下绿色易误判管道，敌人/城堡偏少，layout 仅供人工核对、不直接驱动游戏 |
 | 2026-12-14 | 调试覆盖层补全 | 新增 `src/entities/debug-overlay.js`：`?debug=1` 下绘制 16px 坐标网格（地面线黄色加粗）、玩家动作/帧号/世界坐标/速度/状态读数，以及每个敌人头顶的 `类名·状态` 标签；修正玩家碰撞盒在取到源图帧时被提前 return 跳过的问题；确认本渲染器 `setColor` 仅收 CSS 字符串、透明度走 `setGlobalAlpha`；CDP 截图验收网格/读数/敌人标签均正常；validate/verify/build 全过，EXCEPTIONS: none |

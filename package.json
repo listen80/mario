@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "基于 melonjs 的横版超级马力欧复刻项目（ES Module）",
+  "description": "基于 melonjs 的横版超级马力复刻项目（ES Module）",
   "scripts": {
     "start": "node serve.js",
     "dev": "node serve.js",
