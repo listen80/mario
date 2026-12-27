@@ -121,7 +121,7 @@ npm start
 
 ### 可选打包（Vite）
 
-默认启动走零构建静态服务器；如需打包产物，可用 Vite。melonjs 作为**外部依赖（external）**，不打进业务 bundle，库文件随仓库放在 `libs/melonjs/`，由 `index.html` 的 importmap 按相对路径在运行时加载；bundle 只打包游戏自身代码，运行时不访问外部 CDN / node_modules：
+默认启动走零构建静态服务器；如需打包产物，可用 Vite。melonjs 作为**外部依赖（external）**，不打进业务 bundle，压缩后的引擎产物随仓库放在 `libs/melonjs/index.min.js`（由 `node tools/minify-engine.mjs` 用 rolldown 打包 + treeshake + minify 生成，约 1.1MB；npm 包原始未压缩 `build/index.js` 约 3.19MB，不入库），由 `index.html` 的 importmap 按相对路径在运行时加载；bundle 只打包游戏自身代码，运行时不访问外部 CDN / node_modules：
 
 ```bash
 npm run dev:vite   # Vite 开发服务器（按需编译 ESM）
@@ -282,4 +282,4 @@ A：确认通过静态服务器访问（`npm start`），不要直接打开 `fil
 A：当前是自动连通域提取结果，需要在 `SPRITE_ATLAS.md` 说明的基础上逐帧校准，并补充动画序列。
 
 **Q：如何更换本地 melonjs 版本？**
-A：修改 `package.json` 中 `melonjs` 版本号后重新 `npm install`，再把 `node_modules/melonjs/build/index.js` 拷贝覆盖到 `libs/melonjs/index.js`（去掉末尾 `sourceMappingURL` 注释）；入口引用保持 `import * as me from "melonjs"` 不变，Vite 构建不会把它打进 bundle。
+A：修改 `package.json` 中 `melonjs` 版本号后重新 `npm install`，再运行 `node tools/minify-engine.mjs` 重新生成 `libs/melonjs/index.min.js`（rolldown 打包 + treeshake + minify，不带 sourcemap）；入口引用保持 `import * as me from "melonjs"` 不变，Vite 构建不会把它打进 bundle。
